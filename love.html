@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Shreya.. 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8);
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #fff;
+      font-size: 1.2rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #ff4d6d, 0 0 35px #ff758f; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>For My Shreya 💖</h1>
+  <p>I’ll always love you 💌</p>
+
+  <audio id="song">
+    <source src="https://files.catbox.moe/pe68zm.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const song = document.getElementById('song');
+
+    // Play from 1:00 (60 sec) to 2:00 (120 sec)
+    const startTime = 60;
+    const endTime = 120;
+
+    song.addEventListener('loadedmetadata', () => {
+      song.currentTime = startTime;
+      song.play();
+    });
+
+    song.addEventListener('timeupdate', () => {
+      if (song.currentTime >= endTime) {
+        song.pause();
+      }
+    });
+
+    // Mobile autoplay fix
+    document.body.addEventListener('click', () => {
+      song.play();
+    });
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
